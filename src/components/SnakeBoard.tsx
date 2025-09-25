@@ -4,6 +4,8 @@ import * as React from "react";
 import { useSnakeGame } from "@/hooks/useSnakeGame";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Slider } from "@/components/ui/slider";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 const BOARD_SIZE = 20;
@@ -20,6 +22,9 @@ const SnakeBoard: React.FC = () => {
     resetGame,
     moveSnake,
   } = useSnakeGame(BOARD_SIZE);
+
+  const [speed, setSpeed] = React.useState(200); // Default speed in ms (lower = faster)
+  const intervalRef = React.useRef<NodeJS.Timeout | null>(null);
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -41,13 +46,26 @@ const SnakeBoard: React.FC = () => {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    const interval = setInterval(moveSnake, 200);
+
+    // Clear existing interval
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+
+    // Set new interval with current speed
+    intervalRef.current = setInterval(moveSnake, speed);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      clearInterval(interval);
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
     };
-  }, [direction, gameOver, moveSnake, setDirection]);
+  }, [direction, gameOver, moveSnake, setDirection, speed]);
+
+  const handleSpeedChange = (value: number[]) => {
+    setSpeed(value[0]);
+  };
 
   return (
     <Card className="w-full max-w-md mx-auto bg-white/80 backdrop-blur-sm">
@@ -55,6 +73,24 @@ const SnakeBoard: React.FC = () => {
         <CardTitle className="text-2xl font-bold">Snake Game</CardTitle>
         <p className="text-sm text-gray-600">Use arrow keys to move. Eat food to grow!</p>
         <div className="text-xl font-semibold text-green-600">Score: {score}</div>
+        
+        {/* Speed Settings */}
+        <div className="mt-4 space-y-2">
+          <Label className="text-left text-sm font-medium">Game Speed ({speed}ms)</Label>
+          <Slider
+            min={100}
+            max={400}
+            step={50}
+            defaultValue={[200]}
+            value={[speed]}
+            onValueChange={handleSpeedChange}
+            className="w-full"
+            aria-label="Game speed slider"
+          />
+          <p className="text-xs text-gray-500 text-center">
+            Lower = Faster | Higher = Slower
+          </p>
+        </div>
       </CardHeader>
       <CardContent className="flex flex-col items-center space-y-4">
         <div
