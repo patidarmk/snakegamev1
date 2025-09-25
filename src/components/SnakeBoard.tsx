@@ -41,7 +41,7 @@ const SnakeBoard: React.FC = () => {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    const interval = setInterval(moveSnake, 150);
+    const interval = setInterval(moveSnake, 200);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
