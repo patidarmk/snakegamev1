@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { ArrowLeft, Trophy } from "lucide-react";
 
 const HighScores: React.FC = () => {
   const navigate = useNavigate();
+  const router = useRouter();
   const [sortedScores, setSortedScores] = React.useState(highScores);
 
   const sortByScore = () => {
@@ -37,7 +38,7 @@ const HighScores: React.FC = () => {
         </Breadcrumb>
 
         <div className="flex items-center mb-6">
-          <Button variant="ghost" onClick={() => navigate({ to: -1 })} className="mr-4">
+          <Button variant="ghost" onClick={() => router.history.back()} className="mr-4">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back
           </Button>

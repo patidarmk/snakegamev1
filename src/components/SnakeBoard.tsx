@@ -4,6 +4,7 @@ import * as React from "react";
 import { useSnakeGame } from "@/hooks/useSnakeGame";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 const BOARD_SIZE = 20;
 const CELL_SIZE = "20px";

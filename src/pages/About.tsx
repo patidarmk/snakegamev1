@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Header from "@/components/Header";
@@ -10,6 +10,7 @@ import { ArrowLeft, Users, Code, Gamepad2 } from "lucide-react";
 
 const About: React.FC = () => {
   const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
@@ -30,7 +31,7 @@ const About: React.FC = () => {
         </Breadcrumb>
 
         <div className="flex items-center mb-6">
-          <Button variant="ghost" onClick={() => navigate({ to: -1 })} className="mr-4">
+          <Button variant="ghost" onClick={() => router.history.back()} className="mr-4">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back
           </Button>

@@ -13,7 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { ArrowLeft, Mail, Phone, MapPin } from "lucide-react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -25,6 +25,7 @@ type ContactFormData = z.infer<typeof contactSchema>;
 
 const Contact: React.FC = () => {
   const navigate = useNavigate();
+  const router = useRouter();
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
@@ -57,7 +58,7 @@ const Contact: React.FC = () => {
         </Breadcrumb>
 
         <div className="flex items-center mb-6">
-          <Button variant="ghost" onClick={() => navigate({ to: -1 })} className="mr-4">
+          <Button variant="ghost" onClick={() => router.history.back()} className="mr-4">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back
           </Button>
