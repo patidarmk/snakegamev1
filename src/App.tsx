@@ -1,0 +1,95 @@
+import * as React from 'react'
+import { 
+  createRouter, 
+  RouterProvider, 
+  createRootRoute, 
+  createRoute as createTanStackRoute, 
+  Outlet 
+} from '@tanstack/react-router'
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Index from "./pages/Index";
+import Game from "./pages/Game";
+import HighScores from "./pages/HighScores";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+import Header from "@/components/Header";
+
+const queryClient = new QueryClient();
+
+// Create root route with Header wrapper
+const rootRoute = createRootRoute({
+  component: () => (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Header />
+        <main className="pt-20">
+          <Outlet />
+        </main>
+        <Toaster />
+        <Sonner />
+      </TooltipProvider>
+    </QueryClientProvider>
+  ),
+})
+
+// Create routes
+const indexRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: Index,
+})
+
+const gameRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/game',
+  component: Game,
+})
+
+const highScoresRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/high-scores',
+  component: HighScores,
+})
+
+const aboutRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/about',
+  component: About,
+})
+
+const contactRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/contact',
+  component: Contact,
+})
+
+const notFoundRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '*',
+  component: NotFound,
+})
+
+// Create route tree
+const routeTree = rootRoute.addChildren([indexRoute, gameRoute, highScoresRoute, aboutRoute, contactRoute, notFoundRoute])
+
+// Create router
+const router = createRouter({ 
+  routeTree,
+  defaultPreload: 'intent' as const,
+  defaultPreloadStaleTime: 0,
+})
+
+// Register for type safety
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
+
+const App = () => <RouterProvider router={router} />
+
+export default App;
